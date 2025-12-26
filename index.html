@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Med Sales Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <meta name="theme-color" content="#0b5ed7" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <h1>Med Sales Tracker</h1>
+    <nav class="tabs">
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="payments">Payments</button>
+      <button data-tab="receivables">Receivables</button>
+      <button data-tab="stock">Stock</button>
+      <button data-tab="summary">Summary</button>
+      <button data-tab="settings">Settings</button>
+      <button data-tab="backup">Export/Import</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Dashboard -->
+    <section id="dashboard" class="tab active">
+      <h2>Financial Dashboard</h2>
+      <div class="cards">
+        <div class="card"><h3>Total Payments to Company</h3><p id="dash-total-payments">0</p></div>
+        <div class="card"><h3>Outstanding Receivables</h3><p id="dash-outstanding">0</p></div>
+        <div class="card"><h3>Current Stock Value</h3><p id="dash-stock-value">0</p></div>
+      </div>
+      <div class="card wide">
+        <h3>Approx. Net Position</h3>
+        <p id="dash-net">0</p>
+        <small>Net = Opening Cash - Total Payments + Stock Value - Outstanding Receivables</small>
+      </div>
+    </section>
+
+    <!-- Payments -->
+    <section id="payments" class="tab">
+      <h2>Record Payment to Company</h2>
+      <form id="payment-form" class="grid">
+        <label>Date<input type="date" name="date" required></label>
+        <label>Reference<input type="text" name="ref" placeholder="e.g. bank txn"/></label>
+        <label>Amount (NGN)<input type="number" step="0.01" name="amount" required></label>
+        <label>Method<select name="method"><option>Cash</option><option>Transfer</option><option>POS</option></select></label>
+        <label>Notes<input type="text" name="notes"/></label>
+        <button type="submit" class="primary">Save Payment</button>
+      </form>
+
+      <h3>Payments List</h3>
+      <table id="payments-table" class="data">
+        <thead><tr><th>Date</th><th>Reference</th><th>Amount</th><th>Method</th><th>Notes</th><th></th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr><td colspan="2">Total</td><td id="payments-total">0</td><td colspan="3"></td></tr></tfoot>
+      </table>
+    </section>
+
+    <!-- Receivables -->
+    <section id="receivables" class="tab">
+      <h2>Customer Debts (Accounts Receivable)</h2>
+      <form id="recv-form" class="grid">
+        <label>Date<input type="date" name="date" required></label>
+        <label>Customer<input type="text" name="customer" required></label>
+        <label>Invoice No<input type="text" name="invoice" required></label>
+        <label>Product<input type="text" name="product" required></label>
+        <label>Qty<input type="number" name="qty" required></label>
+        <label>Unit Price (NGN)<input type="number" step="0.01" name="unitPrice" required></label>
+        <label>Amount Paid (NGN)<input type="number" step="0.01" name="paid" value="0" required></label>
+        <label>Due Date<input type="date" name="due" required></label>
+        <button type="submit" class="primary">Save Invoice</button>
+      </form>
+      <h3>Invoices</h3>
+      <table id="recv-table" class="data">
+        <thead><tr><th>Date</th><th>Customer</th><th>Invoice</th><th>Product</th><th>Qty</th><th>Unit Price</th><th>Total</th><th>Paid</th><th>Balance</th><th>Due</th><th>Status</th><th></th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr><td colspan="6">Outstanding</td><td colspan="2"></td><td id="recv-outstanding">0</td><td colspan="3"></td></tr></tfoot>
+      </table>
+    </section>
+
+    <!-- Stock Movements -->
+    <section id="stock" class="tab">
+      <h2>Stock Movements</h2>
+      <form id="stock-form" class="grid">
+        <label>Date<input type="date" name="date" required></label>
+        <label>Product<input type="text" name="product" required></label>
+        <label>SKU<input type="text" name="sku"></label>
+        <label>Type<select name="type"><option>Purchase</option><option>Sale</option><option>Adj</option></select></label>
+        <label>Qty In<input type="number" name="qtyIn" value="0" required></label>
+        <label>Qty Out<input type="number" name="qtyOut" value="0" required></label>
+        <label>Unit Cost (NGN)<input type="number" step="0.01" name="unitCost" value="0" required></label>
+        <label>Notes<input type="text" name="notes"></label>
+        <button type="submit" class="primary">Save Movement</button>
+      </form>
+      <h3>Movements</h3>
+      <table id="stock-table" class="data">
+        <thead><tr><th>Date</th><th>Product</th><th>SKU</th><th>Type</th><th>Qty In</th><th>Qty Out</th><th>Unit Cost</th><th>Notes</th><th></th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <!-- Stock Summary -->
+    <section id="summary" class="tab">
+      <h2>Stock Summary</h2>
+      <table id="summary-table" class="data">
+        <thead><tr><th>Product</th><th>SKU</th><th>Total In</th><th>Total Out</th><th>Current Qty</th><th>Last Unit Cost</th><th>Estimated Value</th></tr></thead>
+        <tbody></tbody>
+        <tfoot><tr><td colspan="6">Total Stock Value</td><td id="summary-total">0</td></tr></tfoot>
+      </table>
+    </section>
+
+    <!-- Settings -->
+    <section id="settings" class="tab">
+      <h2>Settings</h2>
+      <form id="settings-form" class="grid">
+        <label>Company Name<input type="text" name="company"></label>
+        <label>Your Name<input type="text" name="owner"></label>
+        <label>Currency Code<input type="text" name="currency" value="NGN"></label>
+        <label>Opening Cash Balance<input type="number" step="0.01" name="openingCash" value="0"></label>
+      </form>
+      <p class="hint">Tip: Add to Home Screen in Safari for app-like experience.</p>
+    </section>
+
+    <!-- Backup -->
+    <section id="backup" class="tab">
+      <h2>Export / Import</h2>
+      <div class="grid">
+        <button id="export-json" class="secondary">Export data (JSON)</button>
+        <label class="file">
+          Import JSON
+          <input type="file" id="import-json" accept="application/json" />
+        </label>
+        <button id="clear-data" class="danger">Clear all data (use with caution)</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Med Sales Tracker • Works offline • Install via Safari → Share → Add to Home Screen</small>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
